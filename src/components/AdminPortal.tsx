@@ -18,6 +18,7 @@ import {
   Stethoscope,
   Trash2,
 } from "lucide-react";
+import ClinicImage from "./ClinicImage";
 import type {
   AdminStatus,
   Appointment,
@@ -28,6 +29,8 @@ import type {
   Package,
   Service,
 } from "../types";
+
+const ADMIN_HERO_IMG = "/src/assets/images/hero_physio_clinic_1797856438428.jpg";
 
 type AdminTab = "appointments" | "services" | "packages" | "enquiries" | "settings";
 
@@ -535,20 +538,20 @@ export default function AdminPortal({
   if (!token) {
     const needsSetup = Boolean(adminStatus?.needsSetup);
     return (
-      <div className="min-h-screen bg-[#f1f8f7] flex flex-col justify-between">
-        <header className="bg-white border-b border-[#e2ecea]">
-          <div className="max-w-6xl mx-auto px-6 h-[68px] flex items-center justify-between gap-6">
+      <div className="min-h-screen bg-[#edf4f2] flex flex-col justify-between">
+        <header className="bg-[#fcfdfd]/95 backdrop-blur-md border-b border-[#e1ece9]">
+          <div className="max-w-6xl mx-auto px-6 h-[72px] flex items-center justify-between gap-6">
             <button
               type="button"
               onClick={onBackToSite}
-              className="font-display text-lg font-extrabold tracking-tight text-[#102b35] whitespace-nowrap shrink-0 cursor-pointer"
+              className="font-display text-lg font-extrabold tracking-tight text-[#0c232c] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              HARSHA <span className="text-[#087f78]">CLINIC</span>
+              HARSHA <span className="text-[#066f69]">CLINIC</span>
             </button>
             <button
               type="button"
               onClick={onBackToSite}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#53656c] hover:text-[#102b35] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4d6168] hover:text-[#0c232c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to website</span>
@@ -556,11 +559,41 @@ export default function AdminPortal({
           </div>
         </header>
 
-        <main className="flex-1 flex items-center justify-center px-6 py-16">
-          <div className="w-full max-w-md bg-white rounded-xl border border-[#dce7e5] p-8 md:p-9">
-            <div className="w-10 h-10 rounded-lg bg-[#f1f8f7] text-[#087f78] flex items-center justify-center mb-5">
-              <Lock className="w-5 h-5" />
+        <main className="flex-1 flex items-center justify-center px-6 py-12 md:py-16">
+          <div className="w-full max-w-4xl bg-white rounded-2xl border border-[#d4e2df] shadow-xl shadow-[#0c232c]/[0.06] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Editorial clinic panel (desktop) */}
+            <div className="hidden lg:block lg:col-span-5 relative bg-[#0c232c]">
+              <ClinicImage
+                src={ADMIN_HERO_IMG}
+                alt="Harsha Clinic sunlit physiotherapy interior"
+                loading="eager"
+                className="w-full h-full object-cover"
+                fallbackTitle="Harsha Clinic"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(12,35,44,0.92) 0%, rgba(12,35,44,0.35) 55%, rgba(12,35,44,0.2) 100%)",
+                }}
+              />
+              <div className="absolute bottom-8 left-7 right-7 text-white">
+                <p className="text-xs font-medium text-[#89e0d2] mb-2">
+                  Clinic Workspace
+                </p>
+                <p className="font-display font-bold text-xl leading-snug mb-2">
+                  Manage bookings, schedules, and treatments in one calm console.
+                </p>
+                <p className="text-xs text-[#c7d7da] leading-relaxed">
+                  Changes to treatments, packages, and clinic hours appear live on the patient site.
+                </p>
+              </div>
             </div>
+
+            <div className="lg:col-span-7 p-8 md:p-11 flex flex-col justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#edf4f2] text-[#066f69] flex items-center justify-center mb-5">
+                <Lock className="w-5 h-5" />
+              </div>
 
             {checkingStatus ? (
               <div className="space-y-3 animate-pulse">
@@ -570,7 +603,7 @@ export default function AdminPortal({
               </div>
             ) : needsSetup ? (
               <>
-                <h1 className="font-display font-bold text-2xl text-[#102b35] mb-2">
+                <h1 className="font-display font-bold text-2xl text-[#0c232c] mb-2">
                   Set Up Clinic Admin
                 </h1>
                 <p className="text-sm text-[#53656c] leading-relaxed mb-6">
@@ -581,7 +614,7 @@ export default function AdminPortal({
 
                 <form onSubmit={handleSetupSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="setup-username" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                    <label htmlFor="setup-username" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                       Admin username
                     </label>
                     <input
@@ -591,11 +624,11 @@ export default function AdminPortal({
                       maxLength={100}
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="setup-password" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                    <label htmlFor="setup-password" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                       New password (min 8 characters)
                     </label>
                     <input
@@ -607,11 +640,11 @@ export default function AdminPortal({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Create a strong password"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="setup-confirm" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                    <label htmlFor="setup-confirm" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                       Confirm password
                     </label>
                     <input
@@ -623,7 +656,7 @@ export default function AdminPortal({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter password"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                     />
                   </div>
 
@@ -636,7 +669,7 @@ export default function AdminPortal({
                   <button
                     type="submit"
                     disabled={authSubmitting}
-                    className="w-full py-3 rounded-lg bg-[#087f78] hover:bg-[#06655f] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="w-full py-3 rounded-lg bg-[#066f69] hover:bg-[#045651] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     {authSubmitting ? "Saving account..." : "Create Admin Account"}
                   </button>
@@ -644,7 +677,7 @@ export default function AdminPortal({
               </>
             ) : (
               <>
-                <h1 className="font-display font-bold text-2xl text-[#102b35] mb-2">
+                <h1 className="font-display font-bold text-2xl text-[#0c232c] mb-2">
                   Staff Admin Sign In
                 </h1>
                 <p className="text-sm text-[#53656c] leading-relaxed mb-6">
@@ -654,7 +687,7 @@ export default function AdminPortal({
 
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="login-username" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                    <label htmlFor="login-username" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                       Username
                     </label>
                     <input
@@ -664,11 +697,11 @@ export default function AdminPortal({
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       autoComplete="username"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="login-password" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                    <label htmlFor="login-password" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                       Password
                     </label>
                     <input
@@ -680,7 +713,7 @@ export default function AdminPortal({
                       onChange={(e) => setPassword(e.target.value)}
                       autoComplete="current-password"
                       placeholder="Enter your password"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                     />
                   </div>
 
@@ -693,7 +726,7 @@ export default function AdminPortal({
                   <button
                     type="submit"
                     disabled={authSubmitting}
-                    className="w-full py-3 rounded-lg bg-[#087f78] hover:bg-[#06655f] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="w-full py-3 rounded-lg bg-[#066f69] hover:bg-[#045651] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     {authSubmitting ? "Signing in..." : "Sign In"}
                   </button>
@@ -703,13 +736,14 @@ export default function AdminPortal({
                   <button
                     type="button"
                     onClick={onBackToSite}
-                    className="text-sm font-semibold text-[#087f78] hover:text-[#06655f] cursor-pointer"
+                    className="text-sm font-semibold text-[#066f69] hover:text-[#045651] cursor-pointer"
                   >
                     Go to patient booking page
                   </button>
                 </div>
               </>
             )}
+            </div>
           </div>
         </main>
 
@@ -899,10 +933,10 @@ export default function AdminPortal({
   return (
     <div className="min-h-screen bg-[#f4f8f7] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex print:hidden lg:flex-col lg:w-64 lg:shrink-0 bg-[#102b35] text-white border-r border-[#102b35] sticky top-0 h-screen">
+      <aside className="hidden lg:flex print:hidden lg:flex-col lg:w-64 lg:shrink-0 bg-[#0c232c] text-white border-r border-[#0c232c] sticky top-0 h-screen">
         <div className="px-6 py-6 border-b border-white/10">
           <p className="font-display font-extrabold text-lg tracking-tight">
-            HARSHA <span className="text-[#80ded0]">CLINIC</span>
+            HARSHA <span className="text-[#89e0d2]">CLINIC</span>
           </p>
           <p className="text-xs text-[#9eb2b6] mt-1">
             Signed in as {dashboard?.username || username}
@@ -923,7 +957,7 @@ export default function AdminPortal({
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#087f78] text-white"
+                    ? "bg-[#066f69] text-white"
                     : "text-[#c7d7da] hover:bg-white/5 hover:text-white"
                 }`}
               >
@@ -970,12 +1004,12 @@ export default function AdminPortal({
         {/* Top Bar */}
         <header className="print:hidden bg-white border-b border-[#e2ecea] px-6 h-[68px] flex items-center justify-between gap-4 sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="lg:hidden font-display font-extrabold text-base text-[#102b35] whitespace-nowrap">
-              HARSHA <span className="text-[#087f78]">ADMIN</span>
+            <span className="lg:hidden font-display font-extrabold text-base text-[#0c232c] whitespace-nowrap">
+              HARSHA <span className="text-[#066f69]">ADMIN</span>
             </span>
             <span className="hidden lg:inline text-sm text-[#53656c]">
               Clinic Administration <span className="mx-1.5 text-[#b9c8cb]">/</span>{" "}
-              <span className="font-semibold text-[#102b35] capitalize">
+              <span className="font-semibold text-[#0c232c] capitalize">
                 {activeTab}
               </span>
             </span>
@@ -986,7 +1020,7 @@ export default function AdminPortal({
               type="button"
               onClick={loadDashboard}
               disabled={loadingDashboard}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#102b35] hover:bg-[#f1f8f7] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#0c232c] hover:bg-[#f1f8f7] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingDashboard ? "animate-spin" : ""}`} />
               <span>Refresh</span>
@@ -994,14 +1028,14 @@ export default function AdminPortal({
             <button
               type="button"
               onClick={onBackToSite}
-              className="lg:hidden px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#102b35] whitespace-nowrap shrink-0 cursor-pointer"
+              className="lg:hidden px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#0c232c] whitespace-nowrap shrink-0 cursor-pointer"
             >
               Site
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="lg:hidden px-3.5 py-2 rounded-lg bg-[#102b35] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              className="lg:hidden px-3.5 py-2 rounded-lg bg-[#0c232c] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               Sign Out
             </button>
@@ -1020,7 +1054,7 @@ export default function AdminPortal({
               }}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === item.id
-                  ? "bg-[#087f78] text-white"
+                  ? "bg-[#066f69] text-white"
                   : "bg-[#f1f8f7] text-[#53656c]"
               }`}
             >
@@ -1055,7 +1089,7 @@ export default function AdminPortal({
           <div className="print:hidden grid grid-cols-2 lg:grid-cols-4 bg-white rounded-xl border border-[#dce7e5] divide-y lg:divide-y-0 divide-x divide-[#e6efed]">
             <div className="p-5">
               <p className="text-xs font-medium text-[#53656c]">Total Appointments</p>
-              <p className="font-display font-bold text-2xl text-[#102b35] tabular-nums mt-1">
+              <p className="font-display font-bold text-2xl text-[#0c232c] tabular-nums mt-1">
                 {dashboard?.appointments.length ?? 0}
               </p>
             </div>
@@ -1067,13 +1101,13 @@ export default function AdminPortal({
             </div>
             <div className="p-5">
               <p className="text-xs font-medium text-[#53656c]">Confirmed</p>
-              <p className="font-display font-bold text-2xl text-[#087f78] tabular-nums mt-1">
+              <p className="font-display font-bold text-2xl text-[#066f69] tabular-nums mt-1">
                 {confirmedCount}
               </p>
             </div>
             <div className="p-5">
               <p className="text-xs font-medium text-[#53656c]">Open Enquiries</p>
-              <p className="font-display font-bold text-2xl text-[#102b35] tabular-nums mt-1">
+              <p className="font-display font-bold text-2xl text-[#0c232c] tabular-nums mt-1">
                 {dashboard?.enquiries.length ?? 0}
               </p>
             </div>
@@ -1083,10 +1117,10 @@ export default function AdminPortal({
           {activeTab === "appointments" && (
             <section className="bg-white rounded-xl border border-[#dce7e5] print:border-0 overflow-hidden">
               {/* Print-only Clinic Summary Header */}
-              <div className="hidden print:block pb-5 mb-5 border-b border-[#102b35]">
+              <div className="hidden print:block pb-5 mb-5 border-b border-[#0c232c]">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h1 className="font-display font-bold text-2xl text-[#102b35]">
+                    <h1 className="font-display font-bold text-2xl text-[#0c232c]">
                       {dashboard?.clinic?.name || "Harsha Clinic"}
                     </h1>
                     <p className="text-xs text-[#53656c] mt-1">
@@ -1110,7 +1144,7 @@ export default function AdminPortal({
 
               <div className="print:hidden p-5 md:p-6 border-b border-[#e6efed] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display font-bold text-lg text-[#102b35]">
+                  <h2 className="font-display font-bold text-lg text-[#0c232c]">
                     Patient Appointments
                   </h2>
                   <p className="text-xs text-[#53656c] mt-0.5">
@@ -1125,13 +1159,13 @@ export default function AdminPortal({
                       value={appointmentSearch}
                       onChange={(e) => setAppointmentSearch(e.target.value)}
                       placeholder="Search patient, phone, service..."
-                      className="pl-9 pr-3.5 py-2 rounded-lg border border-[#d5e3e1] text-sm w-full sm:w-56 focus:outline-none focus:border-[#087f78]"
+                      className="pl-9 pr-3.5 py-2 rounded-lg border border-[#d5e3e1] text-sm w-full sm:w-56 focus:outline-none focus:border-[#066f69]"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleExportAppointmentsCsv}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#102b35] hover:bg-[#f1f8f7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#0c232c] hover:bg-[#f1f8f7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Export CSV</span>
@@ -1139,7 +1173,7 @@ export default function AdminPortal({
                   <button
                     type="button"
                     onClick={handlePrintSummary}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#102b35] hover:bg-[#193d4a] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0c232c] hover:bg-[#193d4a] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print Summary</span>
@@ -1155,8 +1189,8 @@ export default function AdminPortal({
                     onClick={() => setStatusFilter(status)}
                     className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       statusFilter === status
-                        ? "bg-white text-[#102b35] border border-[#cde0dd] font-semibold"
-                        : "text-[#53656c] hover:text-[#102b35]"
+                        ? "bg-white text-[#0c232c] border border-[#cde0dd] font-semibold"
+                        : "text-[#53656c] hover:text-[#0c232c]"
                     }`}
                   >
                     {status}
@@ -1169,7 +1203,7 @@ export default function AdminPortal({
                   <div className="p-8 text-sm text-[#53656c]">Loading appointments...</div>
                 ) : filteredAppointments.length === 0 ? (
                   <div className="p-12 text-center">
-                    <p className="text-sm font-medium text-[#102b35]">
+                    <p className="text-sm font-medium text-[#0c232c]">
                       No appointments match this view.
                     </p>
                     <p className="text-xs text-[#53656c] mt-1">
@@ -1192,7 +1226,7 @@ export default function AdminPortal({
                       {filteredAppointments.map((apt) => (
                         <tr key={apt.id} className="hover:bg-[#fafdfd] align-top">
                           <td className="py-3.5 px-6">
-                            <p className="font-semibold text-[#102b35]">{apt.name}</p>
+                            <p className="font-semibold text-[#0c232c]">{apt.name}</p>
                             {apt.email && (
                               <p className="text-xs text-[#53656c] mt-0.5">{apt.email}</p>
                             )}
@@ -1202,11 +1236,11 @@ export default function AdminPortal({
                               </p>
                             )}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-xs text-[#102b35] tabular-nums whitespace-nowrap">
+                          <td className="py-3.5 px-4 font-mono text-xs text-[#0c232c] tabular-nums whitespace-nowrap">
                             {apt.phone}
                           </td>
-                          <td className="py-3.5 px-4 text-[#102b35]">{apt.service}</td>
-                          <td className="py-3.5 px-4 font-mono text-xs text-[#102b35] tabular-nums whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-[#0c232c]">{apt.service}</td>
+                          <td className="py-3.5 px-4 font-mono text-xs text-[#0c232c] tabular-nums whitespace-nowrap">
                             {apt.appointment_date} · {apt.appointment_time}
                           </td>
                           <td className="py-3.5 px-4">
@@ -1222,7 +1256,7 @@ export default function AdminPortal({
                                   e.target.value as AppointmentStatus
                                 )
                               }
-                              className={`print:hidden px-2.5 py-1.5 rounded-lg border border-[#d5e3e1] bg-white text-xs cursor-pointer focus:outline-none focus:border-[#087f78] ${statusTextClass(
+                              className={`print:hidden px-2.5 py-1.5 rounded-lg border border-[#d5e3e1] bg-white text-xs cursor-pointer focus:outline-none focus:border-[#066f69] ${statusTextClass(
                                 apt.status
                               )}`}
                             >
@@ -1247,7 +1281,7 @@ export default function AdminPortal({
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDelete(null)}
-                                  className="text-[#53656c] hover:text-[#102b35] cursor-pointer"
+                                  className="text-[#53656c] hover:text-[#0c232c] cursor-pointer"
                                 >
                                   Cancel
                                 </button>
@@ -1279,7 +1313,7 @@ export default function AdminPortal({
             <section className="bg-white rounded-xl border border-[#dce7e5] overflow-hidden">
               <div className="p-5 md:p-6 border-b border-[#e6efed] flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display font-bold text-lg text-[#102b35]">
+                  <h2 className="font-display font-bold text-lg text-[#0c232c]">
                     Treatments &amp; Pricing
                   </h2>
                   <p className="text-xs text-[#53656c] mt-0.5">
@@ -1289,7 +1323,7 @@ export default function AdminPortal({
                 <button
                   type="button"
                   onClick={() => setShowNewService((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#087f78] hover:bg-[#06655f] text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#066f69] hover:bg-[#045651] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{showNewService ? "Close Form" : "Add Treatment"}</span>
@@ -1302,7 +1336,7 @@ export default function AdminPortal({
                   className="p-5 md:p-6 bg-[#f8fbfa] border-b border-[#e6efed] grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
                 >
                   <div className="md:col-span-3">
-                    <label className="block text-xs font-medium text-[#102b35] mb-1">
+                    <label className="block text-xs font-medium text-[#0c232c] mb-1">
                       Treatment name
                     </label>
                     <input
@@ -1317,7 +1351,7 @@ export default function AdminPortal({
                     />
                   </div>
                   <div className="md:col-span-4">
-                    <label className="block text-xs font-medium text-[#102b35] mb-1">
+                    <label className="block text-xs font-medium text-[#0c232c] mb-1">
                       Description
                     </label>
                     <input
@@ -1331,7 +1365,7 @@ export default function AdminPortal({
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-xs font-medium text-[#102b35] mb-1">
+                    <label className="block text-xs font-medium text-[#0c232c] mb-1">
                       Price (INR)
                     </label>
                     <input
@@ -1348,7 +1382,7 @@ export default function AdminPortal({
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-xs font-medium text-[#102b35] mb-1">
+                    <label className="block text-xs font-medium text-[#0c232c] mb-1">
                       Duration
                     </label>
                     <input
@@ -1364,7 +1398,7 @@ export default function AdminPortal({
                   <div className="md:col-span-1">
                     <button
                       type="submit"
-                      className="w-full py-2 rounded-lg bg-[#102b35] text-white text-xs font-semibold cursor-pointer"
+                      className="w-full py-2 rounded-lg bg-[#0c232c] text-white text-xs font-semibold cursor-pointer"
                     >
                       Add
                     </button>
@@ -1393,7 +1427,7 @@ export default function AdminPortal({
                               [service.id]: { ...draft, name: e.target.value },
                             }))
                           }
-                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                       </div>
                       <div className="lg:col-span-4">
@@ -1409,7 +1443,7 @@ export default function AdminPortal({
                               [service.id]: { ...draft, description: e.target.value },
                             }))
                           }
-                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                       </div>
                       <div className="lg:col-span-1">
@@ -1427,7 +1461,7 @@ export default function AdminPortal({
                               [service.id]: { ...draft, price: Number(e.target.value) },
                             }))
                           }
-                          className="w-full px-2.5 py-2 rounded-lg border border-[#d5e3e1] text-sm tabular-nums text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="w-full px-2.5 py-2 rounded-lg border border-[#d5e3e1] text-sm tabular-nums text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                       </div>
                       <div className="lg:col-span-2">
@@ -1443,14 +1477,14 @@ export default function AdminPortal({
                               [service.id]: { ...draft, duration: e.target.value },
                             }))
                           }
-                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                       </div>
                       <div className="lg:col-span-2 flex items-center justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => handleSaveService(service.id)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#087f78] hover:bg-[#06655f] text-white text-xs font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#066f69] hover:bg-[#045651] text-white text-xs font-semibold transition-colors cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Save</span>
@@ -1489,7 +1523,7 @@ export default function AdminPortal({
             <section className="bg-white rounded-xl border border-[#dce7e5] overflow-hidden">
               <div className="p-5 md:p-6 border-b border-[#e6efed] flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display font-bold text-lg text-[#102b35]">
+                  <h2 className="font-display font-bold text-lg text-[#0c232c]">
                     Treatment Packages
                   </h2>
                   <p className="text-xs text-[#53656c] mt-0.5">
@@ -1499,7 +1533,7 @@ export default function AdminPortal({
                 <button
                   type="button"
                   onClick={() => setShowNewPackage((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#087f78] hover:bg-[#06655f] text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#066f69] hover:bg-[#045651] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{showNewPackage ? "Close Form" : "Add Package"}</span>
@@ -1512,7 +1546,7 @@ export default function AdminPortal({
                   className="p-5 md:p-6 bg-[#f8fbfa] border-b border-[#e6efed] grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
                 >
                   <div className="md:col-span-3">
-                    <label className="block text-xs font-medium text-[#102b35] mb-1">
+                    <label className="block text-xs font-medium text-[#0c232c] mb-1">
                       Package name
                     </label>
                     <input
@@ -1527,7 +1561,7 @@ export default function AdminPortal({
                     />
                   </div>
                   <div className="md:col-span-6">
-                    <label className="block text-xs font-medium text-[#102b35] mb-1">
+                    <label className="block text-xs font-medium text-[#0c232c] mb-1">
                       Description
                     </label>
                     <input
@@ -1541,7 +1575,7 @@ export default function AdminPortal({
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-xs font-medium text-[#102b35] mb-1">
+                    <label className="block text-xs font-medium text-[#0c232c] mb-1">
                       Price (INR)
                     </label>
                     <input
@@ -1560,7 +1594,7 @@ export default function AdminPortal({
                   <div className="md:col-span-1">
                     <button
                       type="submit"
-                      className="w-full py-2 rounded-lg bg-[#102b35] text-white text-xs font-semibold cursor-pointer"
+                      className="w-full py-2 rounded-lg bg-[#0c232c] text-white text-xs font-semibold cursor-pointer"
                     >
                       Add
                     </button>
@@ -1589,7 +1623,7 @@ export default function AdminPortal({
                               [pkg.id]: { ...draft, name: e.target.value },
                             }))
                           }
-                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                       </div>
                       <div className="lg:col-span-5">
@@ -1605,7 +1639,7 @@ export default function AdminPortal({
                               [pkg.id]: { ...draft, description: e.target.value },
                             }))
                           }
-                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                       </div>
                       <div className="lg:col-span-2">
@@ -1623,14 +1657,14 @@ export default function AdminPortal({
                               [pkg.id]: { ...draft, price: Number(e.target.value) },
                             }))
                           }
-                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm tabular-nums text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="w-full px-3 py-2 rounded-lg border border-[#d5e3e1] text-sm tabular-nums text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                       </div>
                       <div className="lg:col-span-2 flex items-center justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => handleSavePackage(pkg.id)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#087f78] hover:bg-[#06655f] text-white text-xs font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#066f69] hover:bg-[#045651] text-white text-xs font-semibold transition-colors cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Save</span>
@@ -1669,7 +1703,7 @@ export default function AdminPortal({
             <section className="bg-white rounded-xl border border-[#dce7e5] overflow-hidden">
               <div className="p-5 md:p-6 border-b border-[#e6efed] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display font-bold text-lg text-[#102b35]">
+                  <h2 className="font-display font-bold text-lg text-[#0c232c]">
                     Contact Enquiries
                   </h2>
                   <p className="text-xs text-[#53656c] mt-0.5">
@@ -1683,13 +1717,13 @@ export default function AdminPortal({
                       value={enquirySearch}
                       onChange={(e) => setEnquirySearch(e.target.value)}
                       placeholder="Search enquiries..."
-                      className="pl-9 pr-3.5 py-2 rounded-lg border border-[#d5e3e1] text-sm w-full sm:w-56 focus:outline-none focus:border-[#087f78]"
+                      className="pl-9 pr-3.5 py-2 rounded-lg border border-[#d5e3e1] text-sm w-full sm:w-56 focus:outline-none focus:border-[#066f69]"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleExportEnquiriesCsv}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#102b35] hover:bg-[#f1f8f7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#d5e3e1] text-xs font-semibold text-[#0c232c] hover:bg-[#f1f8f7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Export CSV</span>
@@ -1700,7 +1734,7 @@ export default function AdminPortal({
               <div className="overflow-x-auto">
                 {filteredEnquiries.length === 0 ? (
                   <div className="p-12 text-center">
-                    <p className="text-sm font-medium text-[#102b35]">
+                    <p className="text-sm font-medium text-[#0c232c]">
                       No enquiries found.
                     </p>
                     <p className="text-xs text-[#53656c] mt-1">
@@ -1722,15 +1756,15 @@ export default function AdminPortal({
                       {filteredEnquiries.map((item) => (
                         <tr key={item.id} className="hover:bg-[#fafdfd] align-top">
                           <td className="py-3.5 px-6">
-                            <p className="font-semibold text-[#102b35]">{item.name}</p>
+                            <p className="font-semibold text-[#0c232c]">{item.name}</p>
                             {item.email && (
                               <p className="text-xs text-[#53656c] mt-0.5">{item.email}</p>
                             )}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-xs text-[#102b35] tabular-nums whitespace-nowrap">
+                          <td className="py-3.5 px-4 font-mono text-xs text-[#0c232c] tabular-nums whitespace-nowrap">
                             {item.phone}
                           </td>
-                          <td className="py-3.5 px-4 text-[#102b35] max-w-md leading-relaxed">
+                          <td className="py-3.5 px-4 text-[#0c232c] max-w-md leading-relaxed">
                             {item.message}
                           </td>
                           <td className="py-3.5 px-4 font-mono text-xs text-[#53656c] tabular-nums whitespace-nowrap">
@@ -1782,7 +1816,7 @@ export default function AdminPortal({
               {/* Clinic Details */}
               <section className="bg-white rounded-xl border border-[#dce7e5] p-6 md:p-7">
                 <div className="mb-6">
-                  <h2 className="font-display font-bold text-lg text-[#102b35]">
+                  <h2 className="font-display font-bold text-lg text-[#0c232c]">
                     Clinic Information
                   </h2>
                   <p className="text-xs text-[#53656c] mt-0.5">
@@ -1794,8 +1828,8 @@ export default function AdminPortal({
                 <form onSubmit={handleSaveClinic} className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="clinic-name" className="block text-sm font-medium text-[#102b35] mb-1.5">
-                        Clinic name <span className="text-[#087f78]">*</span>
+                      <label htmlFor="clinic-name" className="block text-sm font-medium text-[#0c232c] mb-1.5">
+                        Clinic name <span className="text-[#066f69]">*</span>
                       </label>
                       <input
                         id="clinic-name"
@@ -1805,11 +1839,11 @@ export default function AdminPortal({
                         onChange={(e) =>
                           setClinicDraft((prev) => ({ ...prev, name: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                       />
                     </div>
                     <div>
-                      <label htmlFor="clinic-phone" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                      <label htmlFor="clinic-phone" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                         Phone number
                       </label>
                       <input
@@ -1820,11 +1854,11 @@ export default function AdminPortal({
                           setClinicDraft((prev) => ({ ...prev, phone: e.target.value }))
                         }
                         placeholder="+91 98765 43210"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] tabular-nums focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] tabular-nums focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                       />
                     </div>
                     <div>
-                      <label htmlFor="clinic-email" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                      <label htmlFor="clinic-email" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                         Email address
                       </label>
                       <input
@@ -1836,11 +1870,11 @@ export default function AdminPortal({
                           setClinicDraft((prev) => ({ ...prev, email: e.target.value }))
                         }
                         placeholder="contact@harshaclinic.com"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                       />
                     </div>
                     <div>
-                      <label htmlFor="clinic-hours" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                      <label htmlFor="clinic-hours" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                         Working hours
                       </label>
                       <input
@@ -1851,12 +1885,12 @@ export default function AdminPortal({
                           setClinicDraft((prev) => ({ ...prev, hours: e.target.value }))
                         }
                         placeholder="Monday – Saturday · 9:00 AM to 7:00 PM"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                       />
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="clinic-address" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                    <label htmlFor="clinic-address" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                       Street address &amp; city
                     </label>
                     <input
@@ -1867,14 +1901,14 @@ export default function AdminPortal({
                         setClinicDraft((prev) => ({ ...prev, address: e.target.value }))
                       }
                       placeholder="123 Health Avenue, City, State"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                     />
                   </div>
                   <div className="pt-1">
                     <button
                       type="submit"
                       disabled={savingClinic}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#087f78] hover:bg-[#06655f] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#066f69] hover:bg-[#045651] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
                     >
                       <Check className="w-4 h-4" />
                       <span>{savingClinic ? "Saving..." : "Save Clinic Details"}</span>
@@ -1886,7 +1920,7 @@ export default function AdminPortal({
               {/* Admin Password Management */}
               <section className="bg-white rounded-xl border border-[#dce7e5] p-6 md:p-7">
                 <div className="mb-6">
-                  <h2 className="font-display font-bold text-lg text-[#102b35]">
+                  <h2 className="font-display font-bold text-lg text-[#0c232c]">
                     Admin Password
                   </h2>
                   <p className="text-xs text-[#53656c] mt-0.5">
@@ -1898,7 +1932,7 @@ export default function AdminPortal({
 
                 {dashboard?.usesEnvConfig ? (
                   <div className="space-y-5">
-                    <div className="p-4 rounded-lg bg-[#f4f8f7] border border-[#d5e3e1] text-sm text-[#102b35] leading-relaxed">
+                    <div className="p-4 rounded-lg bg-[#f4f8f7] border border-[#d5e3e1] text-sm text-[#0c232c] leading-relaxed">
                       Because <strong>ADMIN_PASSWORD</strong> or{" "}
                       <strong>ADMIN_PASSWORD_HASH</strong> is set in{" "}
                       <strong>Settings → Secrets</strong>, those values take priority over
@@ -1907,7 +1941,7 @@ export default function AdminPortal({
                     </div>
 
                     <form onSubmit={handleGenerateHash} className="space-y-3 pt-2 border-t border-[#e6efed]">
-                      <p className="text-sm font-semibold text-[#102b35]">
+                      <p className="text-sm font-semibold text-[#0c232c]">
                         Generate a bcrypt hash for ADMIN_PASSWORD_HASH
                       </p>
                       <div className="flex flex-col sm:flex-row gap-3">
@@ -1919,27 +1953,27 @@ export default function AdminPortal({
                           value={hashInput}
                           onChange={(e) => setHashInput(e.target.value)}
                           placeholder="Enter a new password (min 8 characters)"
-                          className="flex-1 px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78]"
+                          className="flex-1 px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69]"
                         />
                         <button
                           type="submit"
                           disabled={generatingHash}
-                          className="px-5 py-2.5 rounded-lg bg-[#102b35] hover:bg-[#193d4a] disabled:opacity-60 text-white text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                          className="px-5 py-2.5 rounded-lg bg-[#0c232c] hover:bg-[#193d4a] disabled:opacity-60 text-white text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           {generatingHash ? "Generating..." : "Generate Hash"}
                         </button>
                       </div>
                       {generatedHash && (
                         <div className="mt-3 p-3.5 rounded-lg bg-[#f9fcfb] border border-[#d5e3e1] flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-                          <code className="font-mono text-xs text-[#102b35] break-all">
+                          <code className="font-mono text-xs text-[#0c232c] break-all">
                             {generatedHash}
                           </code>
                           <button
                             type="button"
                             onClick={handleCopyHash}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#cde0dd] bg-white text-xs font-semibold text-[#102b35] hover:bg-[#f1f8f7] whitespace-nowrap shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#cde0dd] bg-white text-xs font-semibold text-[#0c232c] hover:bg-[#f1f8f7] whitespace-nowrap shrink-0 cursor-pointer"
                           >
-                            {copiedHash ? <Check className="w-3.5 h-3.5 text-[#087f78]" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copiedHash ? <Check className="w-3.5 h-3.5 text-[#066f69]" /> : <Copy className="w-3.5 h-3.5" />}
                             <span>{copiedHash ? "Copied" : "Copy Hash"}</span>
                           </button>
                         </div>
@@ -1949,7 +1983,7 @@ export default function AdminPortal({
                 ) : (
                   <form onSubmit={handleChangePassword} className="space-y-4 max-w-md">
                     <div>
-                      <label htmlFor="pw-current" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                      <label htmlFor="pw-current" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                         Current password
                       </label>
                       <input
@@ -1960,11 +1994,11 @@ export default function AdminPortal({
                         value={currentPassword}
                         onChange={(e) => setCurrentPassword(e.target.value)}
                         autoComplete="current-password"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                       />
                     </div>
                     <div>
-                      <label htmlFor="pw-next" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                      <label htmlFor="pw-next" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                         New password (min 8 characters)
                       </label>
                       <input
@@ -1976,11 +2010,11 @@ export default function AdminPortal({
                         value={nextPassword}
                         onChange={(e) => setNextPassword(e.target.value)}
                         autoComplete="new-password"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                       />
                     </div>
                     <div>
-                      <label htmlFor="pw-confirm" className="block text-sm font-medium text-[#102b35] mb-1.5">
+                      <label htmlFor="pw-confirm" className="block text-sm font-medium text-[#0c232c] mb-1.5">
                         Confirm new password
                       </label>
                       <input
@@ -1992,13 +2026,13 @@ export default function AdminPortal({
                         value={confirmNextPassword}
                         onChange={(e) => setConfirmNextPassword(e.target.value)}
                         autoComplete="new-password"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#102b35] focus:outline-none focus:border-[#087f78] focus:ring-2 focus:ring-[#087f78]/15"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#d5e3e1] text-sm text-[#0c232c] focus:outline-none focus:border-[#066f69] focus:ring-2 focus:ring-[#066f69]/15"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={changingPassword}
-                      className="px-5 py-2.5 rounded-lg bg-[#087f78] hover:bg-[#06655f] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-lg bg-[#066f69] hover:bg-[#045651] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
                     >
                       {changingPassword ? "Updating..." : "Update Password"}
                     </button>
